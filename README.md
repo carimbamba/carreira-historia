@@ -2,8 +2,6 @@
 
 Repositório de portfólio técnico-pedagógico, avaliação educacional baseada em competências e curadoria histórica desenvolvido por **Pedro Vinicius** (Licenciado em História pela UECE, Pós-graduado em História do Brasil e História da Arte pela FACULESTE, Formado em Desenvolvimento FullStack pelo IEL-Ceará e graduando em ADS pela Unifametro — Fortaleza, CE).
 
-> **Aplicação publicada:** **[https://diagnostico-humanas.netlify.app](https://diagnostico-humanas.netlify.app)**  
-> **Contato profissional / devolutiva:** WhatsApp `(85) 99158-1057` (`https://wa.me/5585991581057`)
 
 ---
 
