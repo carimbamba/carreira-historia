@@ -1,0 +1,14 @@
+# Dados individuais de alunos (privacidade)
+entregas/alunos/
+
+# Dependências e builds
+node_modules/
+dist/
+.vite/
+.netlify/
+
+# Variáveis de ambiente e sistema
+.env
+.env.*
+.DS_Store
+*.log
