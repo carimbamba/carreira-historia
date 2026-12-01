@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { CheckIcon, ChevronDownIcon, CloseIcon } from './Icons.jsx'
+import { QuestionStimulus } from './QuestionStimulus.jsx'
 
 export function ReviewAccordion({ detalhesQuestoes, eixosPorId }) {
   const [filter, setFilter] = useState('all')
@@ -52,8 +53,8 @@ export function ReviewAccordion({ detalhesQuestoes, eixosPorId }) {
           Revisão comentada por questão
         </h2>
         <p className="result-summary__desc">
-          Compare a fonte histórica, o comentário de cada alternativa e a
-          síntese didática alinhada à Matriz do ENEM.
+          Compare o documento ou imagem histórica, a habilidade da BNCC/ENEM, o
+          comentário de cada alternativa e a síntese didática.
         </p>
       </div>
 
@@ -108,7 +109,9 @@ export function ReviewAccordion({ detalhesQuestoes, eixosPorId }) {
           {filteredQuestions.map((item) => {
             const isOpen = openIds.has(item.id)
             const eixo = eixosPorId[item.eixo]
-            const isHistoriography = item.tipoTextoBase === 'Historiografia'
+            const isHistoriography =
+              item.tipoTextoBase &&
+              item.tipoTextoBase.toLowerCase().includes('historiografia')
             const panelId = `review-panel-${item.id}`
 
             return (
@@ -132,7 +135,11 @@ export function ReviewAccordion({ detalhesQuestoes, eixosPorId }) {
                             : 'accordion-trigger__status--wrong'
                         }`}
                       >
-                        {item.acertou ? <CheckIcon size={13} /> : <CloseIcon size={13} />}
+                        {item.acertou ? (
+                          <CheckIcon size={13} />
+                        ) : (
+                          <CloseIcon size={13} />
+                        )}
                         {item.acertou ? 'Acertou' : 'Revisar'}
                       </span>
                       <span className="accordion-trigger__axis">
@@ -153,9 +160,25 @@ export function ReviewAccordion({ detalhesQuestoes, eixosPorId }) {
 
                 {isOpen && (
                   <div id={panelId} className="review-item__panel">
-                    <div className="review-item__enem">{item.competenciaEnem}</div>
+                    <div className="review-item__codes">
+                      {item.habilidadeBncc && (
+                        <div className="review-item__enem">
+                          <strong>BNCC:</strong> {item.habilidadeBncc}
+                        </div>
+                      )}
+                      {item.competenciaEnem && (
+                        <div className="review-item__enem">
+                          <strong>ENEM:</strong> {item.competenciaEnem}
+                        </div>
+                      )}
+                    </div>
 
                     <div className="quiz-meta">
+                      {item.origemTag && (
+                        <span className="source-badge source-badge--track">
+                          {item.origemTag}
+                        </span>
+                      )}
                       <span
                         className={`source-badge ${
                           isHistoriography
@@ -167,18 +190,7 @@ export function ReviewAccordion({ detalhesQuestoes, eixosPorId }) {
                       </span>
                     </div>
 
-                    <figure
-                      className={`source-block ${
-                        isHistoriography ? 'source-block--historiography' : ''
-                      }`}
-                    >
-                      <blockquote className="source-block__quote">
-                        “{item.textoBase}”
-                      </blockquote>
-                      <figcaption className="source-block__citation">
-                        <cite>{item.referencia}</cite>
-                      </figcaption>
-                    </figure>
+                    <QuestionStimulus questao={item} compact />
 
                     <p className="review-item__stem">{item.enunciado}</p>
 

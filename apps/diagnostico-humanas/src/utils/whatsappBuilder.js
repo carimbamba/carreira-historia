@@ -3,22 +3,29 @@
  */
 export function buildDiagnosticSummaryText({
   studentName,
+  audienceRole = 'estudante',
+  trackSummary,
   diagnostic,
   professorName,
 }) {
   const nomeLimpo = typeof studentName === 'string' ? studentName.trim() : ''
-  const saudacao = professorName
-    ? `Olá, ${professorName}!`
-    : 'Olá!'
+  const saudacao = professorName ? `Olá, ${professorName}!` : 'Olá!'
 
   const linhasEixos = diagnostic.desempenhoPorEixo.map(
     (eixo) =>
       `- ${eixo.nomeCurto}: ${eixo.acertos}/${eixo.total} (${eixo.percentual}%)`,
   )
 
+  const papelTexto =
+    audienceRole === 'responsavel'
+      ? 'Perfil: Responsável acompanhando estudante'
+      : 'Perfil: Estudante'
+
   const blocos = [
-    `${saudacao} Concluí o Diagnóstico de Ciências Humanas (ENEM).`,
-    nomeLimpo ? `Estudante: ${nomeLimpo}` : null,
+    `${saudacao} Concluí o Diagnóstico de História e Ciências Humanas.`,
+    nomeLimpo ? `Nome: ${nomeLimpo}` : null,
+    papelTexto,
+    trackSummary ? `Série / Trilha: ${trackSummary}` : null,
     `Pontuação geral: ${diagnostic.acertos}/${diagnostic.totalQuestoes} (${diagnostic.percentualGeral}%)`,
     '',
     'Desempenho por eixo:',
@@ -30,7 +37,7 @@ export function buildDiagnosticSummaryText({
       ? `Padrão de erro mais frequente: ${diagnostic.padraoErroPrincipal.tipo}`
       : null,
     '',
-    'Gostaria de agendar minha devolutiva gratuita de 15 minutos para montar meu plano de estudo.',
+    'Gostaria de agendar minha devolutiva gratuita de 15 minutos para montar o plano de estudo.',
   ]
 
   return blocos.filter((linha) => linha !== null).join('\n')

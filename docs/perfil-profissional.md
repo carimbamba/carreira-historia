@@ -3,7 +3,7 @@
 - **Nome:** Pedro Vinicius (`Prof. Pedro Vinicius`)
 - **Contato (WhatsApp):** `(85) 99158-1057` (`https://wa.me/5585991581057`)
 - **Base:** Fortaleza – CE
-- **Portfólio publicado:** [Diagnóstico de Ciências Humanas (ENEM)](https://diagnostico-humanas.netlify.app)
+- **Portfólio publicado:** [Diagnóstico de História e Ciências Humanas — BNCC (6º ano ao ENEM), IFs e UECE](https://diagnostico-humanas.netlify.app)
 
 Documento centralizado com o histórico acadêmico, técnico, docente e patrimonial para orientar a criação de produtos educacionais, peças de portfólio, materiais de aula e estratégias de captação com apoio de agentes.
 

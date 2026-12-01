@@ -16,7 +16,8 @@
 
 ## Fila de Prioridades Ativas
 
-- `[PUBLICADO]` **MVP+ `apps/diagnostico-humanas` (`https://diagnostico-humanas.netlify.app`):** aplicativo web responsivo (360px+) com 8 questões autorais ENEM, detecção de padrões de erro, Modo Leitura Inclusiva, impressão A4, metadados Open Graph e dados reais do **Prof. Pedro Vinicius** (`(85) 99158-1057`), aprovado pelo `auditor-produto` em `2026-12-01`.
+- `[APROVADO · PRONTO PARA DEPLOY]` **v2 Multi-Série & Acessibilidade `apps/diagnostico-humanas`:** UX/UI com modo escuro e botão voltar ao topo, SEO técnico, painel de acessibilidade neurodivergente (1-clique TDAH/Dislexia/TEA, régua de leitura, Web Speech API, riscar distratores), questões multimodais com imagens verificadas em `public/media/` e trilhas BNCC do 6º ano ao 3º EM + IF (9º ano) + UECE (1º–3º EM). Aprovado pelo `auditor-produto` em `2026-12-01` após correções do ciclo 1.
+- `[PUBLICADO]` **MVP+ `apps/diagnostico-humanas` (`https://diagnostico-humanas.netlify.app`):** versão anterior aprovada pelo `auditor-produto` em `2026-12-01` (pronta para atualização via Git CD após aprovação da v2).
 - `[PRÓXIMO]` **1º Estudo de Caso de Curadoria Digital:** exposição web autoral *Estação Parangaba · 404 Anos* (acervo real, 150+ visitantes em 1 dia) ou *Ceará em Epidemia: Rodolfo Teófilo* (bilíngue PT/EN, APEBNL).
 - `[PRÓXIMO]` **Ativar Bloco B (Semana 01):** rodar o fluxo de marketing semanal em `entregas/conteudo/pauta-semana.md` apontando para `https://diagnostico-humanas.netlify.app`.
 - `[SOB DEMANDA]` **Candidaturas, Aulas-Teste A4 e Planos de Alunos:**
@@ -29,8 +30,8 @@
 
 | ID | Entrega | Cargo Produtor | Arquivo / Pasta de Saída | Status Produção | Parecer `auditor-produto` |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| A-01 | App Diagnóstico de Humanas (Publicado em https://diagnostico-humanas.netlify.app) | `app-diagnostico-humanas` | `apps/diagnostico-humanas/` | Publicado | `APROVADO` (`2026-12-01`) |
-| A-02 | *(Próxima tarefa sob demanda)* | — | — | Pendente | — |
+| A-01 | App Diagnóstico de Humanas (MVP+ publicado em https://diagnostico-humanas.netlify.app) | `app-diagnostico-humanas` | `apps/diagnostico-humanas/` | Publicado | `APROVADO` (`2026-12-01`) |
+| A-02 | App Diagnóstico v2 (BNCC 6º–3º EM, IF, UECE, Imagens/Multimodal, Acessibilidade Neurodivergente, Modo Escuro & SEO) | `app-diagnostico-humanas` | `apps/diagnostico-humanas/` | Pronto para deploy | `APROVADO` (`2026-12-01` — reauditoria pós-ciclo 1) |
 
 ---
 
@@ -66,3 +67,21 @@
   5. Conversão real (CTA válido para `https://wa.me/5585991581057` ou URL ativa): `[x] Passou` — `whatsappBuilder.js` gera `https://wa.me/5585991581057?text=...` a partir de `professorConfig.whatsappNumero` (`5585991581057`), com exibição de `(85) 99158-1057` no painel e rodapé, além de cópia do resumo e impressão PDF.
   6. Acabamento (texto completo, zero placeholder, zero clichê de IA): `[x] Passou` — textos completos em português, metadados Open Graph configurados em `index.html`, zero `[Seu Nome]`, `99999`, `Lorem ipsum`, `TBD` ou clichês.
 - **Devoluções (se `REPROVADO`):** Nenhuma. Item liberado para publicação (`[PRÓXIMO]`).
+
+### Parecer `A-02` — `apps/diagnostico-humanas/` (v2 Multi-Série & Acessibilidade — Reauditoria pós-ciclo 1)
+- **Item auditado:** `A-02`
+- **Data:** `2026-12-01`
+- **PARECER FINAL:** `APROVADO`
+- **Histórico:** `REPROVADO` em ciclo 1 (`2026-12-01`) por rotulagem de `tipoTextoBase` em `medio2.js` (`em2-q1`, `em2-q2`) e erro de digitação em `trilhaIF.js` (`if-q2`); todos os pontos corrigidos pelo produtor e validados nesta reauditoria.
+- **Comandos e checagens executados após as edições (em `apps/diagnostico-humanas`):**
+  - `npm run lint` (`oxlint`): código `0` — `Found 0 warnings and 0 errors. Finished in 14ms on 28 files with 104 rules using 6 threads`.
+  - `npm run build` (`vite build`): código `0` — `47 modules transformed`, gerou `dist/index.html` (`3.07 kB`), `dist/assets/index-CepH2cRx.css` (`37.92 kB`) e `dist/assets/index-DqiuW2kv.js` (`435.19 kB`).
+  - Validação programática das 11 combinações de trilhas (`6-ano`, `7-ano`, `8-ano`, `9-ano`, `9-ano + IF`, `1-em`, `1-em + UECE`, `2-em`, `2-em + UECE`, `3-em`, `3-em + UECE`), imagens em `public/media/` (`13` arquivos `> 3 KB`, `24` referências) e códigos BNCC oficiais: `Validation issues: 0`.
+- **Checklist das 6 travas:**
+  1. Técnico / Layout (lint, build, 360px+ ou A4 `@page` / `break-inside`): `[x] Passou` — `oxlint` e `vite build` zerados; CSS responsivo (`360px+`, `overflow-x: hidden`, `min-width: 0`, `flex-wrap: wrap`, `overflow-wrap: break-word`, `.stimulus-table-scroll` com `overflow-x: auto`); `result.css` com `@media print` (`@page { size: A4; margin: 15mm; }`, `break-inside: avoid`, `print-color-adjust: exact`); SEO técnico em `index.html`, `public/robots.txt`, `public/sitemap.xml` e `netlify.toml`; modo escuro, `BackToTop`, `ReadingRuler`, `AccessibilityPanel` (1-clique neurodivergente), Web Speech API e riscar distratores implementados.
+  2. Rigor histórico (cronologia, Fonte primária vs. Historiografia vs. Síntese, códigos reais): `[x] Passou` — `medio2.js` corrigido (`em2-q1`: `'Fonte primária + Iconografia'`, `em2-q2`: `'Historiografia + Iconografia'`, `em2-q6`: `'Fonte primária + Cronologia'` com referência da Lei nº 601/1850) e `fundamental8.js` (`f8-q6`: `'Fonte primária + Cronologia'` com referência da Lei nº 601/1850), renderizada em `QuestionStimulus.jsx`; todas as `64` questões têm cronologia validada, distinção explícita entre `Fonte primária`, `Historiografia` e `Síntese didática` e códigos BNCC oficiais (`EF06HI*`–`EF09HI*`, `EM13CHS*`).
+  3. Fidelidade curricular (`docs/perfil-profissional.md`): `[x] Passou` — `src/config/professor.js` confere integralmente com `docs/perfil-profissional.md`.
+  4. Trava comercial ética (zero preço/prazo/garantia de nota): `[x] Passou` — zero promessa de preço, prazo fechado ou garantia de nota/aprovação.
+  5. Conversão real (CTA válido para `https://wa.me/5585991581057` ou URL ativa): `[x] Passou` — `whatsappBuilder.js`, `ResultDashboard.jsx` e `App.jsx` apontam para `https://wa.me/5585991581057?text=...` com exibição de `(85) 99158-1057`.
+  6. Acabamento (texto completo, zero placeholder, zero clichê de IA): `[x] Passou` — corrigido `'asseguru'` → `'assegurou'` em `src/data/questoes/trilhaIF.js:124`; zero placeholders (`[Seu Nome]`, `99999`, `Lorem ipsum`, `TBD`) ou clichês.
+- **Devoluções (se `REPROVADO`):** Nenhuma. Item liberado para deploy/publicação em `https://diagnostico-humanas.netlify.app`.

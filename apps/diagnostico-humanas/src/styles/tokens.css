@@ -1,6 +1,7 @@
 :root {
-  /* Paleta editorial sóbria (papel, tinta e azul-marinho arquivístico) */
+  /* Paleta editorial sóbria (modo claro) */
   --color-paper: #f8f6f1;
+  --color-header-bg: rgba(248, 246, 241, 0.94);
   --color-surface: #ffffff;
   --color-surface-muted: #f1ede4;
   --color-ink: #1c1b18;
@@ -13,9 +14,11 @@
   --color-accent: #1e3a5f;
   --color-accent-hover: #152a47;
   --color-accent-soft: #edf2f7;
+  --color-accent-border: #c8d6e6;
 
   --color-terracotta: #9a4a2e;
   --color-terracotta-soft: #faf0ec;
+  --color-terracotta-border: #e4c0b2;
 
   --color-success: #1f5e45;
   --color-success-soft: #ebf5f0;
@@ -37,13 +40,65 @@
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   /* Dimensões e espaçamento */
-  --measure: 720px;
+  --measure: 760px;
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
 
   --shadow-card: 0 1px 2px rgba(28, 27, 24, 0.05), 0 4px 12px rgba(28, 27, 24, 0.04);
-  --shadow-focus: 0 0 0 3px rgba(30, 58, 95, 0.22);
+  --shadow-popover: 0 10px 28px rgba(28, 27, 24, 0.14);
+  --shadow-focus: 0 0 0 3px rgba(30, 58, 95, 0.25);
 
   --transition-fast: 160ms ease;
+}
+
+:root[data-theme='light'][data-warm-paper='true'] {
+  --color-paper: #faf3e0;
+  --color-header-bg: rgba(250, 243, 224, 0.96);
+  --color-surface: #fdf9ee;
+  --color-surface-muted: #f2e8cf;
+  --color-border: #dfd3b8;
+  --color-border-strong: #c7b896;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-paper: #12151b;
+  --color-header-bg: rgba(18, 21, 27, 0.94);
+  --color-surface: #1a1f28;
+  --color-surface-muted: #222936;
+  --color-ink: #f1efe9;
+  --color-ink-muted: #c2beb3;
+  --color-ink-subtle: #9a968c;
+
+  --color-border: #2e3645;
+  --color-border-strong: #434e62;
+
+  --color-accent: #7cb0e8;
+  --color-accent-hover: #9bc4f0;
+  --color-accent-soft: rgba(124, 176, 232, 0.14);
+  --color-accent-border: rgba(124, 176, 232, 0.35);
+
+  --color-terracotta: #e69d80;
+  --color-terracotta-soft: rgba(230, 157, 128, 0.14);
+  --color-terracotta-border: rgba(230, 157, 128, 0.38);
+
+  --color-success: #6ad1a2;
+  --color-success-soft: rgba(106, 209, 162, 0.13);
+  --color-success-border: rgba(106, 209, 162, 0.36);
+
+  --color-danger: #f08e8e;
+  --color-danger-soft: rgba(240, 142, 142, 0.13);
+  --color-danger-border: rgba(240, 142, 142, 0.36);
+
+  --color-warning: #e6b86a;
+  --color-warning-soft: rgba(230, 184, 106, 0.13);
+  --color-warning-border: rgba(230, 184, 106, 0.36);
+
+  --color-whatsapp: #258557;
+  --color-whatsapp-hover: #1e6e47;
+
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.35);
+  --shadow-popover: 0 14px 36px rgba(0, 0, 0, 0.55);
+  --shadow-focus: 0 0 0 3px rgba(124, 176, 232, 0.35);
 }

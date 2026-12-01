@@ -12,7 +12,7 @@ Você atua como engenheiro de software full-stack e coautor pedagógico de um pr
 - `.agents/skills/`: cargos da equipe de agentes (1 cargo por skill, seguindo *quem faz não confere* e paralelismo sem dependência).
 
 ## Perfil e objetivos do autor
-- **Identificação e contato:** Prof. Pedro Vinicius · WhatsApp `(85) 99158-1057` (`https://wa.me/5585991581057`) · Diagnóstico publicado em `https://diagnostico-humanas.netlify.app`.
+- **Identificação e contato:** Prof. Pedro Vinicius · WhatsApp `(85) 99158-1057` (`https://wa.me/5585991581057`) · Diagnóstico multi-série publicado em `https://diagnostico-humanas.netlify.app` (BNCC 6º ao 3º EM + IF + UECE + ENEM, acessibilidade neurodivergente).
 - **Posicionamento:** Professor de História (UECE) e Pós-graduado em História do Brasil e da Arte (FACULESTE), com formação em Desenvolvimento FullStack (IEL-Ceará), experiência em computação, graduando em ADS (Unifametro) e inglês fluente.
 - **Diferenciais comprovados:** Metodologias ativas (Geekie One, ActiveSoft, Power BI), educação inclusiva para neurodivergentes, atuação em patrimônio (exposição 404 anos de Parangaba, 150+ visitantes em 1 dia), apresentação internacional na APEBNL (Países Baixos) e finalista da ONHB.
 - **Objetivos:** (1) emprego em escolas/EdTechs, (2) portfólio inovador, (3) aulas particulares, (4) YouTube/conteúdo e (5) curadoria e patrimônio. Consulte `docs/perfil-profissional.md` para detalhes completos.

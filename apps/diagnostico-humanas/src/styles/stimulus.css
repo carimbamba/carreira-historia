@@ -1,0 +1,235 @@
+.stimulus-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.stimulus-block-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-accent);
+  margin-bottom: 6px;
+}
+
+/* Imagem histórica com legenda e descrição acessível */
+.stimulus-media {
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.stimulus-media__frame {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+}
+
+.stimulus-media__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.stimulus-stack--compact .stimulus-media__img {
+  max-height: 240px;
+}
+
+.stimulus-media__caption {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.78125rem;
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+  overflow-wrap: break-word;
+}
+
+.stimulus-media__alt-details {
+  border-top: 1px solid var(--color-border);
+  padding-top: 6px;
+}
+
+.stimulus-media__alt-summary {
+  font-weight: 600;
+  color: var(--color-accent);
+  cursor: pointer;
+  list-style: none;
+}
+
+.stimulus-media__alt-summary::-webkit-details-marker {
+  display: none;
+}
+
+.stimulus-media__alt-text {
+  margin-top: 4px;
+  color: var(--color-ink);
+  line-height: 1.5;
+}
+
+/* Linha do tempo cronológica */
+.stimulus-timeline {
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  min-width: 0;
+}
+
+.stimulus-timeline__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-left: 2px solid var(--color-accent-border);
+  padding-left: 14px;
+  margin-left: 4px;
+}
+
+.stimulus-timeline__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stimulus-timeline__item::before {
+  content: '';
+  position: absolute;
+  left: -20px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+}
+
+.stimulus-timeline__date {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.stimulus-timeline__desc {
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+  line-height: 1.5;
+}
+
+/* Tabela histórica responsiva */
+.stimulus-table-card {
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.stimulus-table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.stimulus-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84375rem;
+  text-align: left;
+}
+
+.stimulus-table__caption {
+  caption-side: top;
+  text-align: left;
+  font-family: var(--font-serif);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  margin-bottom: 8px;
+}
+
+.stimulus-table th,
+.stimulus-table td {
+  padding: 9px 10px;
+  border: 1px solid var(--color-border);
+  vertical-align: top;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+
+.stimulus-table th {
+  background-color: var(--color-surface-muted);
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.stimulus-table td {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.stimulus-table__source {
+  font-size: 0.75rem;
+  color: var(--color-ink-muted);
+}
+
+/* Comparação de narrativas / conceitos */
+.stimulus-compare {
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  min-width: 0;
+}
+
+.stimulus-compare__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 580px) {
+  .stimulus-compare__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.stimulus-compare__card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.stimulus-compare__label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-terracotta);
+}
+
+.stimulus-compare__body {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--color-ink);
+  overflow-wrap: break-word;
+}

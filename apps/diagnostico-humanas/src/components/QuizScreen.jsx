@@ -1,21 +1,110 @@
+import { useEffect, useState } from 'react'
 import { EIXOS_POR_ID } from '../data/eixos.js'
-import { ArrowLeftIcon, ArrowRightIcon } from './Icons.jsx'
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  StopIcon,
+  VolumeIcon,
+} from './Icons.jsx'
+import { QuestionStimulus } from './QuestionStimulus.jsx'
 import '../styles/quiz.css'
+
+function buildSpeechScript(questao) {
+  const partes = [
+    `Questão ${questao.numero}. ${questao.tema}.`,
+    questao.midia?.descricaoAcessivel
+      ? `Descrição da imagem: ${questao.midia.descricaoAcessivel}`
+      : null,
+    questao.textoBase ? `Texto base: ${questao.textoBase}` : null,
+    questao.comparacao
+      ? `${questao.comparacao.titulo}. ${questao.comparacao.textoA.rotulo}: ${questao.comparacao.textoA.conteudo}. ${questao.comparacao.textoB.rotulo}: ${questao.comparacao.textoB.conteudo}.`
+      : null,
+    questao.linhaDoTempo
+      ? `Linha do tempo: ${questao.linhaDoTempo
+          .map((item) => `${item.marco}: ${item.descricao}`)
+          .join('. ')}`
+      : null,
+    questao.tabela
+      ? `Tabela ${questao.tabela.titulo}: ${questao.tabela.linhas
+          .map((linha) => linha.join(', '))
+          .join('. ')}`
+      : null,
+    `Pergunta: ${questao.enunciado}`,
+    ...questao.alternativas.map(
+      (alt) => `Alternativa ${alt.letra}: ${alt.texto}`,
+    ),
+  ]
+  return partes.filter(Boolean).join(' ')
+}
 
 export function QuizScreen({
   questao,
   currentIndex,
   totalQuestoes,
   selectedOption,
+  focusMode,
   onSelectOption,
   onPrev,
   onNext,
 }) {
+  const [speakingQuestionId, setSpeakingQuestionId] = useState(null)
+  const [eliminatedMap, setEliminatedMap] = useState({})
+
+  const speechSupported =
+    typeof window !== 'undefined' && 'speechSynthesis' in window
+  const isSpeaking = speakingQuestionId === questao.id
+
   const eixoInfo = EIXOS_POR_ID[questao.eixo]
   const progresso = Math.round(((currentIndex + 1) / totalQuestoes) * 100)
   const isFirst = currentIndex === 0
   const isLast = currentIndex === totalQuestoes - 1
-  const isHistoriography = questao.tipoTextoBase === 'Historiografia'
+  const isHistoriography =
+    questao.tipoTextoBase &&
+    questao.tipoTextoBase.toLowerCase().includes('historiografia')
+  const eliminatedSet = eliminatedMap[questao.id] ?? []
+
+  useEffect(() => {
+    if (speechSupported) {
+      window.speechSynthesis.cancel()
+    }
+    return () => {
+      if (speechSupported) {
+        window.speechSynthesis.cancel()
+      }
+    }
+  }, [questao.id, speechSupported])
+
+  function handleToggleSpeech() {
+    if (!speechSupported) return
+    if (isSpeaking) {
+      window.speechSynthesis.cancel()
+      setSpeakingQuestionId(null)
+      return
+    }
+
+    window.speechSynthesis.cancel()
+    const utterance = new SpeechSynthesisUtterance(buildSpeechScript(questao))
+    utterance.lang = 'pt-BR'
+    utterance.rate = 0.98
+    utterance.onend = () => setSpeakingQuestionId(null)
+    utterance.onerror = () => setSpeakingQuestionId(null)
+    setSpeakingQuestionId(questao.id)
+    window.speechSynthesis.speak(utterance)
+  }
+
+  function handleToggleEliminate(letra) {
+    setEliminatedMap((prev) => {
+      const current = prev[questao.id] ?? []
+      const exists = current.includes(letra)
+      const next = exists
+        ? current.filter((item) => item !== letra)
+        : [...current, letra]
+      return {
+        ...prev,
+        [questao.id]: next,
+      }
+    })
+  }
 
   return (
     <section className="quiz" aria-labelledby="quiz-question-stem">
@@ -45,37 +134,52 @@ export function QuizScreen({
       </div>
 
       <article className="editorial-card quiz-card">
-        <div className="quiz-meta">
-          <span
-            className={`source-badge ${
-              isHistoriography
-                ? 'source-badge--historiography'
-                : 'source-badge--primary'
-            }`}
-          >
-            {questao.tipoTextoBase}
-          </span>
-          <span className="quiz-meta__topic">
-            {questao.tema} · {questao.periodo}
-          </span>
+        <div className="quiz-header-row">
+          <div className="quiz-meta">
+            {questao.origemTag && (
+              <span className="source-badge source-badge--track">
+                {questao.origemTag}
+              </span>
+            )}
+            <span
+              className={`source-badge ${
+                isHistoriography
+                  ? 'source-badge--historiography'
+                  : 'source-badge--primary'
+              }`}
+            >
+              {questao.tipoTextoBase}
+            </span>
+            <span className="quiz-meta__topic">
+              {questao.tema} · {questao.periodo}
+            </span>
+          </div>
+
+          {speechSupported && (
+            <button
+              type="button"
+              className={`btn btn-ghost btn-speech ${
+                isSpeaking ? 'btn-speech--active' : ''
+              }`}
+              aria-pressed={isSpeaking}
+              onClick={handleToggleSpeech}
+            >
+              {isSpeaking ? <StopIcon /> : <VolumeIcon />}
+              <span>{isSpeaking ? 'Parar leitura' : 'Ouvir questão'}</span>
+            </button>
+          )}
         </div>
 
-        <figure
-          className={`source-block ${
-            isHistoriography ? 'source-block--historiography' : ''
-          }`}
-        >
-          <blockquote className="source-block__quote">
-            “{questao.textoBase}”
-          </blockquote>
-          <figcaption className="source-block__citation">
-            <cite>{questao.referencia}</cite>
-          </figcaption>
-        </figure>
+        <QuestionStimulus questao={questao} />
 
-        <p id="quiz-question-stem" className="quiz-question__stem">
-          {questao.enunciado}
-        </p>
+        <div className="quiz-stem-wrapper">
+          {focusMode && (
+            <span className="quiz-stem-focus-tag">O que a questão pede</span>
+          )}
+          <p id="quiz-question-stem" className="quiz-question__stem">
+            {questao.enunciado}
+          </p>
+        </div>
 
         <div
           className="quiz-options"
@@ -84,22 +188,47 @@ export function QuizScreen({
         >
           {questao.alternativas.map((alt) => {
             const isSelected = selectedOption === alt.letra
+            const isEliminated = eliminatedSet.includes(alt.letra) && !isSelected
+
             return (
-              <button
+              <div
                 key={alt.letra}
-                type="button"
-                role="radio"
-                aria-checked={isSelected}
-                className={`quiz-option ${
-                  isSelected ? 'quiz-option--selected' : ''
+                className={`quiz-option-row ${
+                  isEliminated ? 'quiz-option-row--eliminated' : ''
                 }`}
-                onClick={() => onSelectOption(questao.id, alt.letra)}
               >
-                <span className="quiz-option__letter" aria-hidden="true">
-                  {alt.letra}
-                </span>
-                <span className="quiz-option__text">{alt.texto}</span>
-              </button>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={isSelected}
+                  className={`quiz-option ${
+                    isSelected ? 'quiz-option--selected' : ''
+                  }`}
+                  onClick={() => onSelectOption(questao.id, alt.letra)}
+                >
+                  <span className="quiz-option__letter" aria-hidden="true">
+                    {alt.letra}
+                  </span>
+                  <span className="quiz-option__text">{alt.texto}</span>
+                </button>
+
+                <button
+                  type="button"
+                  className={`quiz-eliminate-btn ${
+                    isEliminated ? 'quiz-eliminate-btn--active' : ''
+                  }`}
+                  aria-pressed={isEliminated}
+                  aria-label={
+                    isEliminated
+                      ? `Restaurar alternativa ${alt.letra}`
+                      : `Riscar alternativa ${alt.letra} para eliminar distrator`
+                  }
+                  onClick={() => handleToggleEliminate(alt.letra)}
+                  title="Riscar alternativa para eliminar distrator"
+                >
+                  {isEliminated ? 'Restaurar' : 'Riscar'}
+                </button>
+              </div>
             )
           })}
         </div>

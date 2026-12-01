@@ -9,12 +9,20 @@ import { CopyIcon, PrinterIcon, RefreshIcon, WhatsAppIcon } from './Icons.jsx'
 import { ReviewAccordion } from './ReviewAccordion.jsx'
 import '../styles/result.css'
 
-export function ResultDashboard({ diagnostic, studentName, onRestart }) {
+export function ResultDashboard({
+  diagnostic,
+  studentName,
+  audienceRole,
+  trackSummary,
+  onRestart,
+}) {
   const [copied, setCopied] = useState(false)
 
   const nomeLimpo = studentName.trim()
   const whatsappMessage = buildDiagnosticSummaryText({
     studentName: nomeLimpo,
+    audienceRole,
+    trackSummary,
     diagnostic,
     professorName: professorConfig.nome,
   })
@@ -42,6 +50,9 @@ export function ResultDashboard({ diagnostic, studentName, onRestart }) {
               ? `Diagnóstico concluído · ${nomeLimpo}`
               : 'Diagnóstico concluído'}
           </span>
+          {trackSummary && (
+            <p className="result-summary__track">{trackSummary}</p>
+          )}
           <div className="result-score">
             <strong id="result-heading" className="result-score__fraction">
               {diagnostic.acertos}/{diagnostic.totalQuestoes}
@@ -134,7 +145,7 @@ export function ResultDashboard({ diagnostic, studentName, onRestart }) {
               Padrões de erro identificados
             </h2>
             <p className="result-summary__desc">
-              Além do conteúdo, os distratores marcados indicam onde ajustar sua
+              Além do conteúdo, os distratores marcados indicam onde ajustar a
               estratégia de leitura na prova.
             </p>
           </div>

@@ -7,12 +7,12 @@
 .landing-hero {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .landing-hero__title {
   font-family: var(--font-serif);
-  font-size: clamp(1.65rem, 5vw, 2.35rem);
+  font-size: clamp(1.6rem, 5vw, 2.3rem);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -48,13 +48,13 @@
 .landing-start-card {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .field-group {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .field-group__label {
@@ -66,6 +66,141 @@
 .field-group__hint {
   font-weight: 400;
   color: var(--color-ink-subtle);
+}
+
+/* Seletor de papel (estudante / responsável) */
+.role-toggle {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+@media (min-width: 460px) {
+  .role-toggle {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.role-toggle__btn {
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: center;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.role-toggle__btn--active {
+  background-color: var(--color-accent-soft);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+/* Seletor de séries escolares */
+.grade-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.grade-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.grade-group__title {
+  font-size: 0.78125rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.grade-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.grade-pill {
+  min-height: 42px;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.grade-pill:hover {
+  border-color: var(--color-accent);
+}
+
+.grade-pill--active {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #ffffff;
+}
+
+:root[data-theme='dark'] .grade-pill--active {
+  color: #12151b;
+}
+
+.grade-selected-summary {
+  font-size: 0.84375rem;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+  background-color: var(--color-surface-muted);
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+/* Caixa opcional de IF (9º ano) e UECE (1º-3º EM) */
+.track-option-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-success-border);
+  background-color: var(--color-success-soft);
+  cursor: pointer;
+}
+
+.track-option-box__checkbox {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.track-option-box__content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.875rem;
+  color: var(--color-ink);
+  min-width: 0;
+}
+
+.track-option-box__content small {
+  font-size: 0.8125rem;
+  color: var(--color-ink-muted);
+  line-height: 1.5;
 }
 
 .text-input {
@@ -172,6 +307,10 @@
   justify-content: center;
   flex-shrink: 0;
   letter-spacing: 0.04em;
+}
+
+:root[data-theme='dark'] .professor-card__avatar {
+  color: #12151b;
 }
 
 .professor-card__identity {
