@@ -231,9 +231,10 @@ export function LandingScreen({
         </button>
 
         <p className="landing-start-card__note">
-          Gratuito e sem cadastro obrigatório. Ao final, você pode exportar o
-          diagnóstico em PDF ou enviá-lo pelo WhatsApp para agendar uma
-          devolutiva gratuita de 15 minutos.
+          Gratuito e sem cadastro obrigatório. Ao concluir, você libera o
+          Caderno de Revisão em PDF A4 (com mapa mental e linha do tempo) e
+          pode enviar seu resultado pelo WhatsApp para agendar uma devolutiva
+          gratuita de 15 minutos.
         </p>
       </form>
 

@@ -7,6 +7,7 @@ export function buildDiagnosticSummaryText({
   trackSummary,
   diagnostic,
   professorName,
+  diagnosticCode,
 }) {
   const nomeLimpo = typeof studentName === 'string' ? studentName.trim() : ''
   const saudacao = professorName ? `Olá, ${professorName}!` : 'Olá!'
@@ -21,10 +22,16 @@ export function buildDiagnosticSummaryText({
       ? 'Perfil: Responsável acompanhando estudante'
       : 'Perfil: Estudante'
 
+  const pedidoDevolutiva =
+    audienceRole === 'responsavel'
+      ? 'Gostaria de agendar a devolutiva gratuita de 15 minutos para alinhar o plano de estudo e acompanhamento.'
+      : 'Gostaria de agendar minha devolutiva gratuita de 15 minutos e receber as orientações para o meu gargalo prioritário.'
+
   const blocos = [
     `${saudacao} Concluí o Diagnóstico de História e Ciências Humanas.`,
     nomeLimpo ? `Nome: ${nomeLimpo}` : null,
     papelTexto,
+    diagnosticCode ? `Código do diagnóstico: ${diagnosticCode}` : null,
     trackSummary ? `Série / Trilha: ${trackSummary}` : null,
     `Pontuação geral: ${diagnostic.acertos}/${diagnostic.totalQuestoes} (${diagnostic.percentualGeral}%)`,
     '',
@@ -37,7 +44,7 @@ export function buildDiagnosticSummaryText({
       ? `Padrão de erro mais frequente: ${diagnostic.padraoErroPrincipal.tipo}`
       : null,
     '',
-    'Gostaria de agendar minha devolutiva gratuita de 15 minutos para montar o plano de estudo.',
+    pedidoDevolutiva,
   ]
 
   return blocos.filter((linha) => linha !== null).join('\n')

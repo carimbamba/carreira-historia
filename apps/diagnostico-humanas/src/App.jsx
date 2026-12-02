@@ -24,6 +24,7 @@ function App() {
   const [incluirUECE, setIncluirUECE] = useState(false)
   const [currentIndex, setCurrentIndex] = useState(0)
   const [answers, setAnswers] = useState({})
+  const [completedAt, setCompletedAt] = useState(null)
   const [a11yPrefs, setA11yPrefs] = useState(getInitialA11yPrefs)
   const [a11yOpen, setA11yOpen] = useState(false)
 
@@ -70,6 +71,7 @@ function App() {
 
   function handleStartQuiz() {
     setAnswers({})
+    setCompletedAt(null)
     setCurrentIndex(0)
     setScreen('quiz')
     setA11yOpen(false)
@@ -95,6 +97,7 @@ function App() {
 
   function handleNextQuestion() {
     if (currentIndex >= questoes.length - 1) {
+      setCompletedAt(new Date())
       setScreen('result')
       scrollTopSmooth()
       return
@@ -105,6 +108,7 @@ function App() {
 
   function handleRestart() {
     setAnswers({})
+    setCompletedAt(null)
     setCurrentIndex(0)
     setScreen('landing')
     scrollTopSmooth()
@@ -266,7 +270,13 @@ function App() {
             diagnostic={diagnostic}
             studentName={studentName}
             audienceRole={audienceRole}
+            serieId={serieId}
+            incluirIF={incluirIF}
+            incluirUECE={incluirUECE}
             trackSummary={trackSummary}
+            completedAt={completedAt}
+            focusMode={a11yPrefs.focusMode}
+            reducedMotion={a11yPrefs.reducedMotion}
             onRestart={handleRestart}
           />
         )}

@@ -1,30 +1,57 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { professorConfig } from '../config/professor.js'
 import { EIXOS_POR_ID } from '../data/eixos.js'
+import { buildDiagnosticMeta, buildMindMapData } from '../utils/studyDossier.js'
 import {
   buildDiagnosticSummaryText,
   buildWhatsAppUrl,
 } from '../utils/whatsappBuilder.js'
+import { BonusNotification } from './BonusNotification.jsx'
 import { CopyIcon, PrinterIcon, RefreshIcon, WhatsAppIcon } from './Icons.jsx'
+import { PrintableStudyDossier } from './PrintableStudyDossier.jsx'
 import { ReviewAccordion } from './ReviewAccordion.jsx'
+import { StudyMindMapSvg } from './StudyMindMapSvg.jsx'
 import '../styles/result.css'
 
 export function ResultDashboard({
   diagnostic,
   studentName,
   audienceRole,
+  serieId,
+  incluirIF,
+  incluirUECE,
   trackSummary,
+  completedAt,
+  focusMode,
+  reducedMotion,
   onRestart,
 }) {
   const [copied, setCopied] = useState(false)
 
   const nomeLimpo = studentName.trim()
+  const diagnosticMeta = useMemo(
+    () =>
+      buildDiagnosticMeta({
+        serieId,
+        incluirIF,
+        incluirUECE,
+        percentualGeral: diagnostic.percentualGeral,
+        completedAt,
+      }),
+    [serieId, incluirIF, incluirUECE, diagnostic.percentualGeral, completedAt],
+  )
+  const mindMapBranches = useMemo(
+    () => buildMindMapData(diagnostic),
+    [diagnostic],
+  )
+
   const whatsappMessage = buildDiagnosticSummaryText({
     studentName: nomeLimpo,
     audienceRole,
     trackSummary,
     diagnostic,
     professorName: professorConfig.nome,
+    diagnosticCode: diagnosticMeta.code,
   })
   const whatsappUrl = buildWhatsAppUrl({
     whatsappNumero: professorConfig.whatsappNumero,
@@ -42,8 +69,9 @@ export function ResultDashboard({
   }
 
   return (
-    <section className="result" aria-labelledby="result-heading">
-      <article className="editorial-card result-summary">
+    <>
+      <section className="result result-screen-only" aria-labelledby="result-heading">
+        <article className="editorial-card result-summary">
         <div className="result-summary__top">
           <span className="eyebrow">
             {nomeLimpo
@@ -169,13 +197,62 @@ export function ResultDashboard({
         </article>
       )}
 
+      <article
+        className="editorial-card dossier-preview-card"
+        aria-labelledby="dossier-preview-heading"
+      >
+        <div className="dossier-preview-card__header">
+          <span className="eyebrow">Material impresso e PDF A4</span>
+          <h2 id="dossier-preview-heading" className="section-heading">
+            Caderno de Revisão Personalizado (Mapa Mental + Sínteses)
+          </h2>
+          <p className="result-summary__desc">
+            Ao clicar em Imprimir / Salvar PDF, você gera um caderno A4
+            exclusivo desta trilha com o mapa mental abaixo, linha do tempo
+            BNCC, resumos priorizados pelos seus erros, prática a lápis e
+            roteiro semanal em 3 passos.
+          </p>
+        </div>
+
+        <div className="mindmap-preview-scroll">
+          <StudyMindMapSvg
+            branches={mindMapBranches}
+            shortTrack={diagnosticMeta.shortTrack}
+            acertos={diagnostic.acertos}
+            totalQuestoes={diagnostic.totalQuestoes}
+          />
+        </div>
+
+        <ul className="dossier-preview-card__includes">
+          <li>✓ Mapa mental visual por eixo e tema</li>
+          <li>✓ Linha do tempo ordenada cronologicamente</li>
+          <li>✓ Resumos com armadilhas a evitar e fontes</li>
+          <li>✓ Bloco metacognitivo a lápis + roteiro em 3 passos</li>
+        </ul>
+
+        <div>
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={() => window.print()}
+          >
+            <PrinterIcon />
+            Imprimir Caderno de Revisão / Salvar PDF
+          </button>
+        </div>
+      </article>
+
       <article className="editorial-card cta-card" aria-labelledby="cta-heading">
-        <span className="eyebrow">Próximo passo recomendado</span>
+        <span className="eyebrow">
+          Bônus desbloqueado · Código {diagnosticMeta.code}
+        </span>
         <h2 id="cta-heading" className="cta-card__title">
           {professorConfig.ofertaDevolutiva.titulo}
         </h2>
         <p className="cta-card__desc">
-          {professorConfig.ofertaDevolutiva.descricao}
+          {professorConfig.ofertaDevolutiva.descricao} Envios até{' '}
+          <strong>{diagnosticMeta.validUntilLabel}</strong> têm prioridade de
+          encaixe na agenda semanal da devolutiva.
         </p>
 
         <div className="cta-card__actions">
@@ -204,7 +281,7 @@ export function ResultDashboard({
             onClick={() => window.print()}
           >
             <PrinterIcon />
-            Imprimir / Salvar PDF
+            Imprimir Caderno / Salvar PDF
           </button>
         </div>
 
@@ -232,6 +309,24 @@ export function ResultDashboard({
           Refazer diagnóstico
         </button>
       </div>
-    </section>
+      </section>
+
+      <PrintableStudyDossier
+        diagnostic={diagnostic}
+        studentName={studentName}
+        audienceRole={audienceRole}
+        trackSummary={trackSummary}
+        diagnosticMeta={diagnosticMeta}
+      />
+
+      <BonusNotification
+        diagnostic={diagnostic}
+        audienceRole={audienceRole}
+        diagnosticMeta={diagnosticMeta}
+        whatsappUrl={whatsappUrl}
+        focusMode={focusMode}
+        reducedMotion={reducedMotion}
+      />
+    </>
   )
 }

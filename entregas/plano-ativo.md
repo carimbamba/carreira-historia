@@ -32,6 +32,7 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | A-01 | App Diagnóstico de Humanas (MVP+ publicado em https://diagnostico-humanas.netlify.app) | `app-diagnostico-humanas` | `apps/diagnostico-humanas/` | Publicado | `APROVADO` (`2026-12-01`) |
 | A-02 | App Diagnóstico v2 (BNCC 6º–3º EM, IF, UECE, Imagens/Multimodal, Acessibilidade Neurodivergente, Modo Escuro & SEO) | `app-diagnostico-humanas` | `apps/diagnostico-humanas/` | Pronto para deploy | `APROVADO` (`2026-12-01` — reauditoria pós-ciclo 1) |
+| A-03 | App Diagnóstico v2.1 (Notificação Ética Pós-Diagnóstico + Caderno de Revisão Imprimível A4 com Mapa Mental SVG, Linha do Tempo BNCC, Resumos Priorizados, Metacognição a Lápis, Roteiro 3 Passos e Tabela BNCC) | `app-diagnostico-humanas` | `apps/diagnostico-humanas/` | Pronto para deploy | `APROVADO` (`2026-12-01`) |
 
 ---
 
@@ -85,3 +86,20 @@
   5. Conversão real (CTA válido para `https://wa.me/5585991581057` ou URL ativa): `[x] Passou` — `whatsappBuilder.js`, `ResultDashboard.jsx` e `App.jsx` apontam para `https://wa.me/5585991581057?text=...` com exibição de `(85) 99158-1057`.
   6. Acabamento (texto completo, zero placeholder, zero clichê de IA): `[x] Passou` — corrigido `'asseguru'` → `'assegurou'` em `src/data/questoes/trilhaIF.js:124`; zero placeholders (`[Seu Nome]`, `99999`, `Lorem ipsum`, `TBD`) ou clichês.
 - **Devoluções (se `REPROVADO`):** Nenhuma. Item liberado para deploy/publicação em `https://diagnostico-humanas.netlify.app`.
+
+### Parecer `A-03` — `apps/diagnostico-humanas/` (v2.1 Notificação Ética + Caderno de Revisão Imprimível A4)
+- **Item auditado:** `A-03`
+- **Data:** `2026-12-01`
+- **PARECER FINAL:** `APROVADO`
+- **Comandos e checagens executados (em `apps/diagnostico-humanas`):**
+  - `npm run lint` (`oxlint`): código `0` — `Found 0 warnings and 0 errors. Finished in 16ms on 32 files with 104 rules using 6 threads`.
+  - `npm run build` (`vite build`): código `0` — `53 modules transformed`, gerou `dist/index.html` (`3.07 kB`), `dist/assets/index-6p2UGoYD.css` (`49.58 kB`) e `dist/assets/index-BNsrfZJw.js` (`461.33 kB`).
+  - Validação programática em Node de `src/utils/studyDossier.js` e `src/utils/whatsappBuilder.js` nas 11 trilhas (`6-ano`, `7-ano`, `8-ano`, `9-ano`, `9-ano + IF`, `1-em`, `1-em + UECE`, `2-em`, `2-em + UECE`, `3-em`, `3-em + UECE`), cobrindo 64 questões únicas: `Total sortKey === 9999 fallback count: 0`; 4 ramos com 2 folhas cada em `buildMindMapData`; 3 passos em `buildThreeStepStudyPlan` (parcial e 8/8); 2 desafios em `buildMetacognitivePrompts`; 8 habilidades BNCC/ENEM extraídas fielmente em `extractBnccSkillsSummary`; URL `https://wa.me/5585991581057?text=...` válida em todas as trilhas.
+- **Checklist das 6 travas:**
+  1. Técnico / Layout (lint, build, 360px+ e A4 `@page` / `break-inside`): `[x] Passou` — `oxlint` e `vite build` aprovados sem avisos/erros. Em 360px+, `.editorial-card` e `.app-shell` aplicam `min-width: 0`, `.mindmap-preview-scroll` usa `overflow-x: auto` com `.mindmap-svg` (`min-width: 600px` no mobile e `min-width: 0` em `>= 720px`), `.bonus-notification` posiciona-se em `bottom: 72px` no mobile (`< 640px`) acima de `.back-to-top` (`bottom: 16px`, `min-height: 44px`) e à esquerda (`left: 24px; max-width: 360px`) em `>= 640px` sem sobreposição; `.btn-inclusive.btn-inclusive--active` e seu `:hover` garantem contraste `#12151b` sobre `--color-accent` (`#7cb0e8`) no modo escuro. Em `print-dossier.css` (`@media print`), confirmados `@page { size: A4; margin: 13mm; }`, `.dossier-avoid-break` com `break-inside: avoid` / `page-break-inside: avoid`, fundo branco `#ffffff !important` e texto `#1c1b18 !important` com cores editoriais claras forçadas no SVG (mesmo se originado do modo escuro), e ocultamento de `.app-header`, `.app-footer`, `.back-to-top`, `.reading-ruler`, `.skip-link`, `.result-screen-only` e `.bonus-notification`.
+  2. Rigor histórico e pedagógico: `[x] Passou` — ausência de timer regressivo enganoso em `BonusNotification.jsx` e `ResultDashboard.jsx` (exibição apenas de data estática `+48h` em `validUntilLabel`, respeito a `focusMode` e `reducedMotion` conforme WCAG/DUA); distinção explícita entre `Fonte primária`, `Fonte iconográfica`, `Historiografia` e `Síntese didática` nos cards prioritários e na lista de reforço de `PrintableStudyDossier.jsx`; ordenação cronológica coerente via `parsePeriodSortKey` nas 11 trilhas sem fallback `9999`; códigos BNCC/ENEM extraídos diretamente das questões resolvidas sem invenção.
+  3. Fidelidade curricular (`docs/perfil-profissional.md`): `[x] Passou` — `LandingScreen.jsx`, `PrintableStudyDossier.jsx`, `ResultDashboard.jsx` e `App.jsx` consomem `professorConfig` (`Prof. Pedro Vinicius`, `(85) 99158-1057`, `5585991581057`, UECE, pós FACULESTE, IEL-Ceará FullStack, ONHB, APEBNL), aderente a `docs/perfil-profissional.md`.
+  4. Trava comercial ética (zero preço/prazo/garantia de nota): `[x] Passou` — zero promessa de preço, zero prazo fechado de aula paga e zero garantia de nota/aprovação; menção exclusiva à devolutiva gratuita de 15 minutos sujeita à agenda semanal.
+  5. Conversão real (CTA válido para `https://wa.me/5585991581057` ou URL ativa): `[x] Passou` — `whatsappBuilder.js`, `ResultDashboard.jsx`, `BonusNotification.jsx` e o rodapé de `PrintableStudyDossier.jsx` direcionam para `https://wa.me/5585991581057` (`(85) 99158-1057`) e `https://diagnostico-humanas.netlify.app` com código verificável `DIAG-*`.
+  6. Acabamento editorial (texto completo, zero placeholder, zero clichê de IA): `[x] Passou` — textos completos e acessíveis em português, zero placeholders ou clichês.
+- **Devoluções (se `REPROVADO`):** Nenhuma. Item `A-03` liberado para deploy em `https://diagnostico-humanas.netlify.app`.

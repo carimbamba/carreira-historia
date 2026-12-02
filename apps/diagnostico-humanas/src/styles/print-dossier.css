@@ -1,0 +1,720 @@
+/* Preview e SVG do Mapa Mental (tela + impressão A4) */
+.mindmap-preview-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-paper);
+  padding: 10px;
+}
+
+.mindmap-svg {
+  display: block;
+  width: 100%;
+  min-width: 600px;
+  height: auto;
+  font-family: var(--font-sans);
+}
+
+@media (min-width: 720px) {
+  .mindmap-svg {
+    min-width: 0;
+  }
+}
+
+.mindmap-svg__connector {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 2;
+}
+
+.mindmap-svg__connector-sub {
+  stroke: var(--color-border-strong);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+
+.mindmap-svg__center-box {
+  fill: var(--color-accent);
+  stroke: var(--color-accent);
+  stroke-width: 1.5;
+}
+
+.mindmap-svg__center-eyebrow {
+  fill: rgba(255, 255, 255, 0.85);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.mindmap-svg__center-title {
+  fill: #ffffff;
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.mindmap-svg__center-score {
+  fill: rgba(255, 255, 255, 0.94);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+:root[data-theme='dark'] .mindmap-svg__center-eyebrow,
+:root[data-theme='dark'] .mindmap-svg__center-title,
+:root[data-theme='dark'] .mindmap-svg__center-score {
+  fill: #12151b;
+}
+
+.mindmap-svg__axis-box {
+  fill: var(--color-surface);
+  stroke: var(--color-border-strong);
+  stroke-width: 1.5;
+}
+
+.mindmap-svg__axis-box--forte {
+  fill: var(--color-success-soft);
+  stroke: var(--color-success-border);
+}
+
+.mindmap-svg__axis-box--atencao {
+  fill: var(--color-warning-soft);
+  stroke: var(--color-warning-border);
+}
+
+.mindmap-svg__axis-box--critico {
+  fill: var(--color-terracotta-soft);
+  stroke: var(--color-terracotta-border);
+}
+
+.mindmap-svg__axis-title {
+  fill: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.mindmap-svg__axis-score {
+  fill: var(--color-ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.mindmap-svg__leaf-box {
+  fill: var(--color-surface);
+  stroke-width: 1.4;
+}
+
+.mindmap-svg__leaf-box--ok {
+  stroke: var(--color-success-border);
+}
+
+.mindmap-svg__leaf-box--review {
+  stroke: var(--color-terracotta);
+  stroke-dasharray: 5 3;
+}
+
+.mindmap-svg__badge--ok {
+  fill: var(--color-success);
+}
+
+.mindmap-svg__badge--review {
+  fill: var(--color-terracotta);
+}
+
+.mindmap-svg__badge-text {
+  fill: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mindmap-svg__badge-text-sm {
+  fill: #ffffff;
+  font-size: 8.5px;
+  font-weight: 700;
+}
+
+:root[data-theme='dark'] .mindmap-svg__badge-text,
+:root[data-theme='dark'] .mindmap-svg__badge-text-sm {
+  fill: #12151b;
+}
+
+.mindmap-svg__leaf-title {
+  fill: var(--color-ink);
+  font-size: 10.75px;
+  font-weight: 600;
+}
+
+.mindmap-svg__leaf-period {
+  fill: var(--color-ink-muted);
+  font-size: 9.25px;
+}
+
+.mindmap-svg__legend-text {
+  fill: var(--color-ink-muted);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* Cartão de prévia do caderno na tela */
+.dossier-preview-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dossier-preview-card__header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dossier-preview-card__includes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  font-size: 0.84375rem;
+  color: var(--color-ink-muted);
+}
+
+@media (min-width: 600px) {
+  .dossier-preview-card__includes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.dossier-preview-card__includes li {
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+}
+
+/* Caderno Imprimível A4: oculto na tela, exclusivo da impressão */
+.print-dossier {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 13mm;
+  }
+
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  body {
+    background-color: #ffffff !important;
+    color: #1c1b18 !important;
+    font-size: 9.5pt;
+    line-height: 1.42;
+  }
+
+  .app-header,
+  .app-footer,
+  .back-to-top,
+  .reading-ruler,
+  .skip-link,
+  .result-screen-only,
+  .bonus-notification {
+    display: none !important;
+  }
+
+  .app-shell {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-dossier {
+    display: block !important;
+    color: #1c1b18 !important;
+    background-color: #ffffff !important;
+  }
+
+  /* Força contraste editorial branco na impressão mesmo se o usuário estava em Modo Escuro */
+  .print-dossier .mindmap-svg {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .print-dossier .mindmap-svg__connector,
+  .print-dossier .mindmap-svg__connector-sub {
+    stroke: #9e9688;
+  }
+
+  .print-dossier .mindmap-svg__center-box {
+    fill: #1e3a5f;
+    stroke: #1e3a5f;
+  }
+
+  .print-dossier .mindmap-svg__center-eyebrow,
+  .print-dossier .mindmap-svg__center-title,
+  .print-dossier .mindmap-svg__center-score {
+    fill: #ffffff;
+  }
+
+  .print-dossier .mindmap-svg__axis-box {
+    fill: #f6f4ef;
+    stroke: #bdb5a7;
+  }
+
+  .print-dossier .mindmap-svg__axis-box--forte {
+    fill: #ebf5f0;
+    stroke: #79b89c;
+  }
+
+  .print-dossier .mindmap-svg__axis-box--atencao {
+    fill: #fcf5e8;
+    stroke: #d6b26f;
+  }
+
+  .print-dossier .mindmap-svg__axis-box--critico {
+    fill: #faf0ec;
+    stroke: #c9856d;
+  }
+
+  .print-dossier .mindmap-svg__axis-title,
+  .print-dossier .mindmap-svg__axis-score,
+  .print-dossier .mindmap-svg__leaf-title {
+    fill: #1c1b18;
+  }
+
+  .print-dossier .mindmap-svg__leaf-period,
+  .print-dossier .mindmap-svg__legend-text {
+    fill: #4f4a42;
+  }
+
+  .print-dossier .mindmap-svg__leaf-box {
+    fill: #ffffff;
+  }
+
+  .print-dossier .mindmap-svg__leaf-box--ok {
+    stroke: #2c7a59;
+  }
+
+  .print-dossier .mindmap-svg__leaf-box--review {
+    stroke: #9a4a2e;
+  }
+
+  .print-dossier .mindmap-svg__badge--ok {
+    fill: #1f5e45;
+  }
+
+  .print-dossier .mindmap-svg__badge--review {
+    fill: #9a4a2e;
+  }
+
+  .print-dossier .mindmap-svg__badge-text,
+  .print-dossier .mindmap-svg__badge-text-sm {
+    fill: #ffffff;
+  }
+
+  .dossier-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .dossier-page-break-before {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .dossier-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12pt;
+    border-bottom: 2pt solid #1e3a5f;
+    padding-bottom: 8pt;
+    margin-bottom: 8pt;
+  }
+
+  .dossier-header__brand {
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+
+  .dossier-header__mark {
+    width: 26pt;
+    height: 26pt;
+    border-radius: 4pt;
+    background-color: #1e3a5f;
+    color: #ffffff;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 11pt;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .dossier-header__eyebrow {
+    font-size: 7.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #9a4a2e;
+  }
+
+  .dossier-header__title {
+    font-family: var(--font-serif);
+    font-size: 13.5pt;
+    color: #1c1b18;
+    line-height: 1.2;
+  }
+
+  .dossier-header__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2pt;
+    font-size: 8.2pt;
+    color: #3d3933;
+    white-space: nowrap;
+  }
+
+  .dossier-student-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6pt 12pt;
+    background-color: #f6f4ef;
+    border: 1pt solid #d8d1c5;
+    border-radius: 4pt;
+    padding: 6pt 9pt;
+    font-size: 8.5pt;
+    margin-bottom: 10pt;
+  }
+
+  .dossier-section {
+    margin-bottom: 11pt;
+  }
+
+  .dossier-section__title {
+    font-family: var(--font-serif);
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #1e3a5f;
+    border-bottom: 1pt solid #d8d1c5;
+    padding-bottom: 3pt;
+    margin-bottom: 6pt;
+  }
+
+  .dossier-subtitle {
+    font-family: var(--font-serif);
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: #1c1b18;
+    margin-bottom: 5pt;
+  }
+
+  .dossier-zdp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8pt;
+    margin-bottom: 7pt;
+  }
+
+  .dossier-box {
+    border: 1pt solid #cfc8ba;
+    border-radius: 4pt;
+    padding: 6pt 8pt;
+    font-size: 8.5pt;
+    display: flex;
+    flex-direction: column;
+    gap: 2pt;
+  }
+
+  .dossier-box--strength {
+    background-color: #ebf5f0;
+    border-color: #9ecbb6;
+  }
+
+  .dossier-box--priority {
+    background-color: #faf0ec;
+    border-color: #deb1a0;
+  }
+
+  .dossier-box__tag {
+    font-size: 7.2pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #4f4a42;
+  }
+
+  .dossier-axes-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6pt;
+  }
+
+  .dossier-axis-chip {
+    border: 1pt solid #d8d1c5;
+    border-radius: 4pt;
+    padding: 5pt 7pt;
+    background-color: #faf9f6;
+    font-size: 8pt;
+  }
+
+  .dossier-axis-chip__top {
+    display: flex;
+    flex-direction: column;
+    gap: 1pt;
+  }
+
+  .dossier-axis-chip small {
+    font-size: 7.2pt;
+    color: #524e46;
+  }
+
+  .dossier-error-strip {
+    margin-top: 6pt;
+    padding: 5pt 8pt;
+    border-left: 3pt solid #9a4a2e;
+    background-color: #faf0ec;
+    font-size: 8.3pt;
+  }
+
+  .dossier-mindmap-frame {
+    border: 1pt solid #d8d1c5;
+    border-radius: 4pt;
+    padding: 5pt;
+    background-color: #ffffff;
+  }
+
+  .dossier-timeline {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6pt;
+  }
+
+  .dossier-timeline__item {
+    border: 1pt solid #d8d1c5;
+    border-radius: 4pt;
+    padding: 5pt 7pt;
+    display: flex;
+    flex-direction: column;
+    gap: 2pt;
+    font-size: 7.9pt;
+  }
+
+  .dossier-timeline__item--ok {
+    border-left: 3pt solid #1f5e45;
+    background-color: #f8fbf9;
+  }
+
+  .dossier-timeline__item--review {
+    border-left: 3pt solid #9a4a2e;
+    background-color: #fdf8f6;
+  }
+
+  .dossier-timeline__top {
+    display: flex;
+    justify-content: space-between;
+    gap: 4pt;
+    font-size: 7.3pt;
+    color: #524e46;
+    font-weight: 600;
+  }
+
+  .dossier-timeline__mark {
+    color: #1c1b18;
+    font-weight: 700;
+  }
+
+  .dossier-timeline__theme {
+    font-size: 8pt;
+    line-height: 1.25;
+  }
+
+  .dossier-review-block {
+    margin-bottom: 8pt;
+  }
+
+  .dossier-summary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6pt;
+  }
+
+  .dossier-summary-card {
+    border: 1pt solid #d8d1c5;
+    border-left: 3pt solid #9a4a2e;
+    border-radius: 4pt;
+    padding: 6pt 8pt;
+    background-color: #ffffff;
+    font-size: 8.4pt;
+    display: flex;
+    flex-direction: column;
+    gap: 3pt;
+  }
+
+  .dossier-summary-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8pt;
+    font-size: 9pt;
+  }
+
+  .dossier-badge {
+    font-size: 7.3pt;
+    font-weight: 700;
+    padding: 1.5pt 5pt;
+    border-radius: 3pt;
+    border: 1pt solid #c8d6e6;
+    background-color: #edf2f7;
+    color: #1e3a5f;
+    white-space: nowrap;
+  }
+
+  .dossier-summary-card__meta {
+    font-size: 7.8pt;
+    color: #524e46;
+  }
+
+  .dossier-summary-card__trap {
+    background-color: #faf0ec;
+    padding: 4pt 6pt;
+    border-radius: 3pt;
+  }
+
+  .dossier-summary-card__ref {
+    font-size: 7.4pt;
+    color: #524e46;
+    font-style: italic;
+  }
+
+  .dossier-quick-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4pt;
+  }
+
+  .dossier-quick-list__item {
+    border: 1pt solid #dcd6ca;
+    border-left: 3pt solid #1f5e45;
+    border-radius: 4pt;
+    padding: 4pt 7pt;
+    font-size: 8.2pt;
+    background-color: #fafcfb;
+  }
+
+  .dossier-inline-tag {
+    color: #524e46;
+    font-size: 7.7pt;
+  }
+
+  .dossier-metacog-checklist {
+    border: 1pt solid #d8d1c5;
+    border-radius: 4pt;
+    padding: 6pt 8pt;
+    background-color: #faf9f6;
+    font-size: 8.2pt;
+    margin-bottom: 7pt;
+  }
+
+  .dossier-metacog-checklist ul {
+    margin-top: 4pt;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3pt 10pt;
+  }
+
+  .dossier-prompts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8pt;
+  }
+
+  .dossier-prompt-box {
+    border: 1pt solid #cfc8ba;
+    border-radius: 4pt;
+    padding: 6pt 8pt;
+    font-size: 8.2pt;
+    display: flex;
+    flex-direction: column;
+    gap: 4pt;
+  }
+
+  .dossier-ruled-lines {
+    margin-top: 4pt;
+    display: flex;
+    flex-direction: column;
+    gap: 13pt;
+    padding-top: 8pt;
+  }
+
+  .dossier-ruled-lines span {
+    display: block;
+    border-bottom: 0.75pt solid #b8b0a2;
+  }
+
+  .dossier-plan-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5pt;
+  }
+
+  .dossier-plan-item {
+    border: 1pt solid #d8d1c5;
+    border-radius: 4pt;
+    padding: 5pt 8pt;
+    font-size: 8.3pt;
+    background-color: #ffffff;
+  }
+
+  .dossier-plan-item p {
+    margin-top: 2pt;
+    color: #3d3933;
+  }
+
+  .dossier-bncc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.8pt;
+  }
+
+  .dossier-bncc-table th,
+  .dossier-bncc-table td {
+    border: 1pt solid #d8d1c5;
+    padding: 3.5pt 5pt;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .dossier-bncc-table th {
+    background-color: #f1ede4;
+    font-weight: 700;
+  }
+
+  .dossier-footer {
+    margin-top: 8pt;
+    border-top: 1.5pt solid #1e3a5f;
+    padding-top: 6pt;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12pt;
+    font-size: 8.1pt;
+  }
+
+  .dossier-footer__sig {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    white-space: nowrap;
+  }
+
+  .dossier-footer__sig span {
+    font-size: 7.4pt;
+    color: #524e46;
+  }
+}
