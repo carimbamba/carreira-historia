@@ -57,6 +57,7 @@ carreira-historia/
 ├── entregas/
 │   ├── plano-ativo.md           # Quadro de entregas e auditorias independentes (Bloco A)
 │   ├── conteudo/pauta-semana.md # Fluxo editorial em 4 ondas (Bloco B)
+│   ├── curriculo/plano-mestre.md # Consultoria multiagente de currículo ATS (Bloco C)
 │   ├── aulas-teste/             # Planos de aula e sequências didáticas A4
 │   └── alunos/                  # Diagnósticos individuais (ignorado pelo Git)
 └── .agents/

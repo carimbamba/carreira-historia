@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><!-- SLOT: NOME_CANDIDATO --> — <!-- SLOT: CARGO_ALVO --></title>
+  <style>
+    /* Template ATS-Safe: coluna única linear, sem tabelas de layout, sem texto em SVG */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #f3f4f6;
+      color: #111827;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .cv-sheet {
+      width: 100%;
+      max-width: 210mm;
+      margin: 16px auto;
+      padding: 16mm 14mm;
+      background: #ffffff;
+    }
+
+    header.cv-header {
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1.5pt solid #111827;
+    }
+
+    h1 {
+      margin: 0 0 4px 0;
+      font-size: 18pt;
+      line-height: 1.2;
+      font-weight: 700;
+      color: #111827;
+      overflow-wrap: break-word;
+    }
+
+    .cv-role {
+      margin: 0 0 6px 0;
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: #1e3a5f;
+      overflow-wrap: break-word;
+    }
+
+    .cv-contact {
+      margin: 0;
+      font-size: 9.5pt;
+      color: #374151;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    .cv-contact a {
+      color: #1e3a5f;
+      text-decoration: underline;
+    }
+
+    main {
+      display: block;
+    }
+
+    section.cv-section {
+      margin-top: 12px;
+    }
+
+    h2 {
+      margin: 0 0 6px 0;
+      padding-bottom: 2px;
+      border-bottom: 0.75pt solid #d1d5db;
+      font-size: 11pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #111827;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .cv-item {
+      margin-bottom: 10px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    h3 {
+      margin: 0 0 2px 0;
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #111827;
+      break-after: avoid;
+      page-break-after: avoid;
+      overflow-wrap: break-word;
+    }
+
+    .cv-meta {
+      margin: 0 0 4px 0;
+      font-size: 9.5pt;
+      color: #374151;
+      overflow-wrap: break-word;
+    }
+
+    p {
+      margin: 0 0 6px 0;
+      overflow-wrap: break-word;
+    }
+
+    ul {
+      margin: 4px 0 0 0;
+      padding-left: 18px;
+    }
+
+    li {
+      margin-bottom: 3px;
+      overflow-wrap: break-word;
+    }
+
+    @media (max-width: 600px) {
+      .cv-sheet {
+        margin: 0;
+        padding: 18px 14px;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 14mm;
+      }
+
+      html, body {
+        background: #ffffff;
+      }
+
+      .cv-sheet {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .cv-contact a {
+        color: #111827;
+        text-decoration: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <article class="cv-sheet">
+    <header class="cv-header">
+      <h1><!-- SLOT: NOME_CANDIDATO --></h1>
+      <p class="cv-role"><!-- SLOT: CARGO_ALVO --></p>
+      <p class="cv-contact"><!-- SLOT: LOCALIDADE_TELEFONE_LINKS --></p>
+    </header>
+
+    <main>
+      <section class="cv-section">
+        <h2><!-- SLOT: H2_RESUMO --></h2>
+        <p><!-- SLOT: TEXTO_RESUMO --></p>
+      </section>
+
+      <section class="cv-section">
+        <h2><!-- SLOT: H2_EXPERIENCIA --></h2>
+        <!-- SLOT: LISTA_EXPERIENCIAS (blocos .cv-item com h3, .cv-meta e ul/li) -->
+      </section>
+
+      <section class="cv-section">
+        <h2><!-- SLOT: H2_FORMACAO --></h2>
+        <!-- SLOT: LISTA_FORMACAO (blocos .cv-item com h3 e .cv-meta) -->
+      </section>
+
+      <section class="cv-section">
+        <h2><!-- SLOT: H2_PROJETOS --></h2>
+        <!-- SLOT: LISTA_PROJETOS (blocos .cv-item com h3, .cv-meta e ul/li) -->
+      </section>
+
+      <section class="cv-section">
+        <h2><!-- SLOT: H2_PATRIMONIO_RECONHECIMENTOS --></h2>
+        <!-- SLOT: LISTA_PATRIMONIO_RECONHECIMENTOS (ul/li) -->
+      </section>
+
+      <section class="cv-section">
+        <h2><!-- SLOT: H2_COMPETENCIAS_FERRAMENTAS --></h2>
+        <!-- SLOT: LISTA_COMPETENCIAS_FERRAMENTAS (ul/li) -->
+      </section>
+
+      <section class="cv-section">
+        <h2><!-- SLOT: H2_IDIOMAS --></h2>
+        <!-- SLOT: LISTA_IDIOMAS (ul/li) -->
+      </section>
+    </main>
+  </article>
+</body>
+</html>

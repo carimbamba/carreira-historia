@@ -7,6 +7,7 @@ Você atua como engenheiro de software full-stack e coautor pedagógico de um pr
 - `docs/perfil-profissional.md`: currículo completo, credenciais técnicas/patrimoniais e objetivos de carreira do autor.
 - `entregas/plano-ativo.md`: plano único ativo do Bloco A (produto, vagas, propostas e auditoria).
 - `entregas/conteudo/pauta-semana.md`: plano único ativo do Bloco B (marketing semanal em 4 ondas).
+- `entregas/curriculo/plano-mestre.md`: plano único ativo do Bloco C (consultoria multiagente de currículo ATS para Fortaleza-CE em 4 fases).
 - `entregas/aulas-teste/`: planos de aula e sequências didáticas prontas para impressão/PDF.
 - `entregas/alunos/`: diagnósticos e planos de estudo personalizados (pasta ignorada pelo Git).
 - `.agents/skills/`: cargos da equipe de agentes (1 cargo por skill, seguindo *quem faz não confere* e paralelismo sem dependência).
