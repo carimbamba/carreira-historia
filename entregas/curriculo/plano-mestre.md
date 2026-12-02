@@ -16,15 +16,15 @@
 
 ## Configuração do Caso Ativo
 
-- **Cliente / Candidato (`nome_do_candidato`):** Pedro Vinicius (`Prof. Pedro Vinicius`)
+- **Cliente / Candidato (`nome_do_candidato`):** Pedro Vinicius Rodrigues (`Prof. Pedro Vinicius`)
 - **Cargo-alvo (`cargo_alvo`):** Professor de História (Ensino Fundamental II, Ensino Médio, Preparatório ENEM/UECE e Educação Inovadora/EdTech)
 - **Mercado / Idioma / Localidade (`idioma_e_localidade` / `locale`):** `pt-BR · Fortaleza – CE` (`source_lang`: `pt-BR` -> `target_lang`: `pt-BR`)
 - **Vagas ou setor de referência (`vagas_ou_setor`):** Escolas particulares de referência, colégios bilíngues/inovadores, redes de ensino, cursos pré-vestibular (ENEM/UECE/IFCE) e EdTechs em Fortaleza-CE e Região Metropolitana
 - **Janela de pesquisa (`date_range`):** `2025–2026` (últimos 12–24 meses)
 - **Material bruto do candidato (`curriculo_atual_ou_historico`):**
+  - `entregas/curriculo/fontes-candidato/curriculo-atual-bruto.md` (currículo atual colado pelo candidato em `2026-12-01`)
   - `docs/perfil-profissional.md` (fonte primária oficial de formação, datas, instituições, ferramentas, prêmios e atuação)
   - `README.md` (especificações e métricas técnicas do portfólio publicado `https://diagnostico-humanas.netlify.app`)
-  - `entregas/curriculo/fontes-candidato/` (pasta reservada caso o candidato anexe currículos anteriores, certificados ou históricos extras)
 - **Glossário obrigatório (`glossary_path`):** `entregas/curriculo/glossario-historia-fortaleza.md`
 - **Extensão mínima após edição (`min_words`):** `320` palavras
 - **Termos protegidos (`do_not_translate`):** `Geekie One`, `ActiveSoft`, `Power BI`, `Miro`, `Excel`, `PowerPoint`, `React`, `Vite`, `JavaScript`, `HTML`, `CSS`, `FullStack`, `Git`, `GitHub`, `Netlify`, `ATS`, `EdTech`
